@@ -225,7 +225,9 @@ def test_all_public_pages_use_current_phone_number():
 def test_repository_text_has_no_obsolete_phone_numbers():
     forbidden = all_former_phone_variants()
     for path in ROOT.rglob('*'):
-        if not path.is_file() or '.git' in path.parts or path.suffix.lower() not in TEXT_SUFFIXES:
+        # docs/ holds dated historical audits/plans that record the number
+        # that was current at the time; they are not public copy.
+        if not path.is_file() or '.git' in path.parts or path.parts[0] == 'docs' or path.suffix.lower() not in TEXT_SUFFIXES:
             continue
         text = path.read_text(encoding='utf-8')
         for variant in forbidden:
@@ -243,6 +245,13 @@ def test_current_service_copy_uses_website_names():
     assert '<span>RVs</span>' in home
     assert 'Book Basic' not in services
     assert 'Book Express Wash' in services
+    # Detail Special retired 2026-12-27 (Jeff); biweekly maintenance instead.
+    # The historical review attribution on index.html is not service copy.
+    assert 'Detail Special' not in services
+    assert 'Detail Special' not in local_pages
+    assert 'Biweekly Maintenance Packages' in services
+    for price in ['$300 / $500', '$360 / $600', '$450 / $750']:
+        assert price in services
     assert 'Basic, Deluxe, and Signature' not in local_pages
 
 
