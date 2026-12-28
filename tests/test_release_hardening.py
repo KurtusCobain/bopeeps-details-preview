@@ -58,7 +58,7 @@ def test_business_schema_is_normalized_across_all_schema_pages():
     for name, entity in zip(SCHEMA_PAGES, schemas):
         assert REQUIRED_SCHEMA_KEYS <= set(entity), name
         assert entity['name'] == 'BoPeeps Details & More', name
-        assert entity['telephone'] == '+1-980-598-1864', name
+        assert entity['telephone'] == ['+1-706-897-6177', '+1-850-348-5791'], name
         assert entity['email'] == 'hello@bopeepsdetails.com', name
         assert entity['address']['streetAddress'] == '1516 US-64', name
         assert entity['address']['addressLocality'] == 'Hayesville', name

@@ -10,14 +10,14 @@ BOOKSY = 'https://booksy.com/en-us/1808686_bopeeps-detail-more_other_26564_hayes
 BOOKSY_WIDGET = 'https://booksy.com/widget/code.js?id=1808686&country=us&lang=en'
 FACEBOOK = 'https://www.facebook.com/people/BoPeeps-Detail/61591634832181/'
 SHOP_ADDRESS = '1516 US-64, Hayesville, NC 28904'
-PHONE = '980-598-1864'
-PHONE_HREF = 'tel:+19805981864'
+PHONES = ['706-897-6177', '850-348-5791']  # Jeff, Joey (Jeff confirmed 2026-12-27)
+PHONE_HREFS = ['tel:+17068976177', 'tel:+18503485791']
+PHONE_LABELS = ['Jeff 706-897-6177', 'Joey 850-348-5791']
 EMAIL = 'hello@bopeepsdetails.com'
 BUSINESS_NAME = 'BoPeeps Details & More'
 CANONICAL_BASE = 'https://bopeepsdetails.com'
 FORMER_PHONE_PARTS = [
-    ('706', '897', '6177'),
-    ('850', '348', '5791'),
+    ('980', '598', '1864'),
 ]
 TEXT_SUFFIXES = {'.html', '.md', '.py', '.js', '.css', '.txt', '.xml'}
 
@@ -214,10 +214,12 @@ def test_all_public_pages_use_current_phone_number():
         text = html(name)
         for variant in forbidden:
             assert variant not in text, f'{name}: {variant}'
-        assert PHONE_HREF in text, name
+        for href in PHONE_HREFS:
+            assert href in text, name
 
     for name in ['index.html', 'services.html'] + LOCAL_PAGES + ['privacy.html']:
-        assert PHONE in html(name), name
+        for label in PHONE_LABELS:
+            assert label in html(name), name
 
 
 def test_repository_text_has_no_obsolete_phone_numbers():
@@ -394,7 +396,7 @@ def test_public_business_booking_and_social_references_are_consistent():
 
         for href in parser.links:
             if href.startswith('tel:'):
-                assert href == PHONE_HREF, f'{name}: {href}'
+                assert href in PHONE_HREFS, f'{name}: {href}'
             if href.startswith('mailto:'):
                 assert href == f'mailto:{EMAIL}', f'{name}: {href}'
             if href.startswith('https://www.facebook.com/'):
@@ -427,7 +429,7 @@ def test_local_business_schema_uses_one_current_business_entity():
 
         assert entity['name'] == BUSINESS_NAME, name
         assert entity['url'] == f'{CANONICAL_BASE}/', name
-        assert entity['telephone'] == '+1-980-598-1864', name
+        assert entity['telephone'] == ['+1-706-897-6177', '+1-850-348-5791'], name
         assert entity['email'] == EMAIL, name
         assert address['streetAddress'] == '1516 US-64', name
         assert address['addressLocality'] == 'Hayesville', name
@@ -448,7 +450,8 @@ def test_local_pages_are_truthful_about_one_hayesville_shop():
     for name in LOCAL_PAGES:
         page = html(name)
         assert SHOP_ADDRESS in page
-        assert PHONE in page
+        for label in PHONE_LABELS:
+            assert label in page
         assert 'Hayesville' in page
         assert BOOKSY in page
         lower = page.lower()
