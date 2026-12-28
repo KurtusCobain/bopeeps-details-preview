@@ -34,7 +34,7 @@ SCHEMA = {
     'name': 'BoPeeps Details & More',
     'url': 'https://bopeepsdetails.com/',
     'description': 'Professional in-shop auto detailing in Hayesville, NC serving Hayesville, Murphy, Hiawassee, Young Harris, and Blairsville.',
-    'telephone': '+1-980-598-1864',
+    'telephone': ['+1-706-897-6177', '+1-850-348-5791'],
     'email': 'hello@bopeepsdetails.com',
     'address': {
         '@type': 'PostalAddress',

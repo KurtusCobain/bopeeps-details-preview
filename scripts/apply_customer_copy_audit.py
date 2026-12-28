@@ -242,7 +242,7 @@ LOCAL_PAGES = {
 
 SERVICE_OPTIONS = '''<article class="seo-card"><h2>Current detailing options</h2><ul><li><strong>Vacuum, Hand Wash &amp; Wax</strong> — small cars $60; SUVs &amp; trucks $75; dual/tandem axles $90</li><li><strong>Deluxe Detail Package</strong> — small cars $85; SUVs &amp; trucks $100; dual/tandem axles $120</li><li><strong>BoPeeps Signature Detail</strong> — small cars $150; SUVs &amp; trucks $200; dual/tandem axles $250</li></ul><p><a class="text-link" href="services.html">Compare all current services →</a></p></article>'''
 
-SHOP_INFO = '''<article class="seo-card"><h2>Shop information</h2><div class="seo-facts"><div class="seo-fact"><strong>Address</strong><span>1516 US-64, Hayesville, NC 28904</span></div><div class="seo-fact"><strong>Phone</strong><span>980-598-1864</span></div><div class="seo-fact"><strong>Hours</strong><span>Monday–Saturday · 7:00 AM–5:00 PM<br>Sunday · Closed</span></div></div></article>'''
+SHOP_INFO = '''<article class="seo-card"><h2>Shop information</h2><div class="seo-facts"><div class="seo-fact"><strong>Address</strong><span>1516 US-64, Hayesville, NC 28904</span></div><div class="seo-fact"><strong>Phone</strong><span><a href="tel:+17068976177">Jeff 706-897-6177</a> · <a href="tel:+18503485791">Joey 850-348-5791</a></span></div><div class="seo-fact"><strong>Hours</strong><span>Monday–Saturday · 7:00 AM–5:00 PM<br>Sunday · Closed</span></div></div></article>'''
 
 
 def area_links(current: str) -> str:

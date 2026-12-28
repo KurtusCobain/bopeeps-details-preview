@@ -2,7 +2,7 @@
 
 This repository contains the mobile-first static detailing website for BoPeeps Details & More in Hayesville, North Carolina.
 
-- Phone: 980-598-1864
+- Phone: Jeff 706-897-6177 · Joey 850-348-5791
 - Email: hello@bopeepsdetails.com
 - Booking: [Booksy](https://booksy.com/en-us/1808686_bopeeps-detail-more_other_26564_hayesville)
 - Hosting: GitHub Pages

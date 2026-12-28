@@ -168,7 +168,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .footer-inner img { width: 180px; height: 76px; object-fit: cover; margin: 0 auto 10px; }
 .footer-inner p { margin: 4px 0; color: var(--muted); }
 .footer-small { font-size: .78rem; }
-.mobile-actions { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr 1.2fr; min-height: 64px; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid rgba(255,255,255,.16); background: rgba(7,7,8,.96); backdrop-filter: blur(14px); box-shadow: 0 -10px 30px rgba(0,0,0,.35); }
+.footer-phones a { color: inherit; font-weight: 700; text-decoration: none; }
+.mobile-actions { position: fixed; z-index: 70; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr 1fr 1.2fr; min-height: 64px; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid rgba(255,255,255,.16); background: rgba(7,7,8,.96); backdrop-filter: blur(14px); box-shadow: 0 -10px 30px rgba(0,0,0,.35); }
 .mobile-actions a { min-height: 64px; display: flex; align-items: center; justify-content: center; gap: 6px; color: white; text-decoration: none; font-size: .78rem; font-weight: 850; text-transform: uppercase; }
 .mobile-actions a + a { border-left: 1px solid var(--line); }
 .mobile-actions .mobile-book { background: linear-gradient(180deg, #ed222a, #bd0e14); }
